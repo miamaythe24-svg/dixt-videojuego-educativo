@@ -1,0 +1,115 @@
+/* Estilos personalizados complementarios a Bootstrap 5 */
+
+.screen-section {
+  display: none;
+}
+
+.screen-section.active {
+  display: block;
+  animation: fadeSlide 0.25s ease-in-out;
+}
+
+@keyframes fadeSlide {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.canvas-frame {
+  width: fit-content;
+  padding: 10px;
+  border-radius: 12px;
+  border: 2px dashed var(--bs-border-color);
+  background-color: #0b1120;
+}
+
+#avatarCanvas {
+  background-color: #0f172a;
+  border-radius: 8px;
+  cursor: crosshair;
+  display: block;
+}
+
+.color-dot {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 2px solid #ffffff;
+  cursor: pointer;
+  transition: transform 0.15s ease;
+}
+
+.color-dot:hover {
+  transform: scale(1.15);
+}
+
+.selectable-card {
+  border: 1px solid var(--bs-border-color);
+  border-radius: 10px;
+  background-color: var(--bs-dark-bg-subtle);
+  cursor: pointer;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.selectable-card:hover {
+  border-color: var(--bs-info);
+}
+
+.selectable-card.selected {
+  border-color: var(--bs-info);
+  background-color: rgba(13, 202, 240, 0.12);
+}
+
+.hud-metric {
+  background-color: var(--bs-body-tertiary);
+  border: 1px solid var(--bs-border-color);
+  border-radius: 8px;
+  padding: 8px 14px;
+}
+
+.accessory-card {
+  border: 1px solid var(--bs-border-color);
+  border-radius: 8px;
+  padding: 8px;
+  text-align: center;
+  opacity: 0.45;
+  transition: all 0.2s ease;
+}
+
+.accessory-card.unlocked {
+  opacity: 1;
+  border-color: var(--bs-warning);
+  background-color: rgba(255, 193, 7, 0.1);
+}
+/* ===== Bosque de cubos ===== */
+body { background-color: #0b1120; }
+#worldCanvas { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; }
+.card, .navbar { background-color: rgba(11, 17, 32, 0.78) !important; backdrop-filter: blur(6px); }
+.card { box-shadow: 0 0 24px rgba(125, 211, 252, 0.10); }
+.selectable-card.selected { box-shadow: 0 0 14px rgba(13, 202, 240, 0.35); }
+#optionsContainer .btn { transition: transform 0.15s ease, border-color 0.15s ease; }
+#optionsContainer .btn:hover { transform: translateX(4px); border-color: var(--bs-info); }
+.accessory-card.unlocked { box-shadow: 0 0 12px rgba(255, 193, 7, 0.4); animation: pop 0.4s ease; }
+@keyframes pop { 0% { transform: scale(0.8); } 60% { transform: scale(1.12); } 100% { transform: scale(1); } }
+@media (prefers-reduced-motion: reduce) { .screen-section.active, .accessory-card.unlocked { animation: none; } }
+
+/* ===== Mundo 3D ===== */
+#landscapeCanvas { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; display: none; }
+#worldHint { position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%); padding: 10px 18px; border-radius: 999px; background: rgba(11, 17, 32, 0.72); color: #dbeafe; z-index: 5; font-size: 0.95rem; text-align: center; }
+#screen-victory.active { position: fixed; left: 0; right: 0; bottom: 12px; max-width: 760px; margin: 0 auto; padding: 0 12px; }
+#screen-victory .card { max-height: 48vh; overflow: auto; }
+
+/* ===== Ajustes personaje 3D ===== */
+.setup-card { max-width: 980px; margin: 0 auto; }
+@media (min-width: 992px) { .setup-card { margin-left: 0; } }
+#charQuestion button { white-space: normal; }
+
+/* ===== Pajarito guía y panel compacto ===== */
+.setup-card { max-width: 470px; margin: 0 !important; }
+#birdBubble { position: fixed; z-index: 6; transform: translate(-50%, -100%); max-width: 270px; padding: 10px 14px; border-radius: 16px; background: #fffbea; color: #3b2f1e; font-size: 0.85rem; box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25); pointer-events: none; display: none; }
+#birdBubble::after { content: ""; position: absolute; left: 50%; bottom: -8px; margin-left: -8px; border: 8px solid transparent; border-bottom: 0; border-top-color: #fffbea; }

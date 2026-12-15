@@ -1,0 +1,50 @@
+/* Capa visual DIXT: aventura natural, cálida y suave */
+:root {
+  --dixt-cream: #fff8e8;
+  --dixt-paper: rgba(255, 250, 238, .88);
+  --dixt-ink: #3d4b45;
+  --dixt-sage: #7da88c;
+  --dixt-sky: #b9dfe3;
+  --dixt-coral: #e99a82;
+}
+body {
+  color: var(--dixt-ink);
+  background: linear-gradient(180deg, #c8e7e6 0%, #eaf1d3 52%, #f5dcb8 100%);
+  font-family: Georgia, "Times New Roman", serif;
+}
+body::before {
+  content: ""; position: fixed; inset: 0; pointer-events: none; z-index: -1;
+  background: radial-gradient(circle at 18% 18%, rgba(255,255,255,.55), transparent 26%), linear-gradient(120deg, rgba(255,255,255,.12), transparent 45%);
+}
+.navbar { border-color: rgba(61,75,69,.18) !important; }
+.navbar, .card { background: var(--dixt-paper) !important; color: var(--dixt-ink); border: 1px solid rgba(61,75,69,.16); box-shadow: 0 16px 42px rgba(80, 92, 63, .14); backdrop-filter: blur(10px); }
+.text-secondary { color: #65756e !important; }
+.text-info { color: #397a79 !important; }
+.badge.text-bg-info { background: #397a79 !important; }
+.selectable-card { background: rgba(255,255,255,.48); border-color: rgba(61,75,69,.2); color: var(--dixt-ink); }
+.selectable-card:hover, .selectable-card.selected { border-color: var(--dixt-sage); background: rgba(213, 237, 213, .78); box-shadow: 0 8px 20px rgba(96, 131, 91, .18); }
+.btn-info { background: #397a79; border-color: #397a79; color: white; }
+.btn-outline-info { color: #397a79; border-color: #397a79; }
+.btn-outline-light { color: var(--dixt-ink); border-color: rgba(61,75,69,.25); background: rgba(255,255,255,.45); }
+.btn-outline-light:hover { color: var(--dixt-ink); background: #e4f0dc; border-color: var(--dixt-sage); }
+.hud-metric { background: rgba(255,255,255,.52); border-color: rgba(61,75,69,.16); }
+.character-card { min-height: 112px; }
+.character-swatch { width: 38px; height: 38px; display: grid; place-items: center; margin-bottom: 8px; border-radius: 50% 50% 46% 46%; background: var(--cat-color); color: rgba(255,255,255,.65); box-shadow: inset 0 -5px 0 rgba(0,0,0,.08), 0 4px 8px rgba(0,0,0,.12); position: relative; }
+.character-swatch::before, .character-swatch::after { content: ""; position: absolute; top: -6px; width: 14px; height: 14px; background: var(--cat-color); transform: rotate(45deg); z-index: -1; }
+.character-swatch::before { left: 3px; } .character-swatch::after { right: 3px; }
+.progress { background: rgba(61,75,69,.14); }
+#worldHint { background: rgba(255,250,238,.9); color: var(--dixt-ink); border: 1px solid rgba(61,75,69,.16); box-shadow: 0 8px 22px rgba(80,92,63,.14); }
+#birdBubble { background: #fff8e8; color: #4b5d50; border: 1px solid rgba(61,75,69,.12); }
+#birdBubble::after { border-top-color: #fff8e8; }
+#screen-victory .card { border-radius: 28px; }
+#touchControls { position: fixed; right: 18px; bottom: 18px; z-index: 7; text-align: center; }
+#touchControls button { width: 42px; height: 38px; margin: 2px; border: 1px solid rgba(61,75,69,.25); border-radius: 12px; background: rgba(255,250,238,.88); color: var(--dixt-ink); font-weight: bold; box-shadow: 0 4px 12px rgba(80,92,63,.16); touch-action: none; }
+#touchControls button:active { background: #d5edd5; transform: translateY(1px); }
+.chest-icon { width: 46px; height: 34px; display: grid; place-items: center; margin-bottom: 6px; border-radius: 8px; background: #c47b50; color: #fff3c4; font-size: 1.4rem; box-shadow: inset 0 -7px rgba(90,45,25,.18); }
+.chest-icon.opened { background: #e8b75e; transform: rotate(-3deg); }
+#weakTopicText { color: #bd6c48; background: #fff0d8; padding: 2px 7px; border-radius: 999px; }
+#feedbackBanner { border-radius: 14px; }
+@media (min-width: 992px) {
+  #screen-setup .setup-card { position: relative; left: -190px; max-width: 410px; }
+}
+@media (max-width: 600px) { .setup-card { max-width: 100%; } .navbar .text-secondary { display: none !important; } .hud-metric { padding: 6px 9px; } }

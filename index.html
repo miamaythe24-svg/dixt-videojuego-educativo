@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="es" data-bs-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DIXT | Descubre, Imagina, eXplora y Transforma</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/flow-overrides.css" />
+</head>
+<body>
+  <canvas id="worldCanvas"></canvas>
+  <div id="birdBubble"><strong>¡Bienvenido al mundo de DIXT!</strong><br>Soy Pío. Aquí aprenderás datos, IA y Cloud jugando, explorando y convirtiendo cada error en una pista.</div>
+  <div id="worldHint" class="d-none">Busca el cofre marcado con E, ábrelo y después ve al portal azul.</div>
+  <div id="touchControls" class="d-none" aria-label="Controles táctiles">
+    <button type="button" data-action="interact" aria-label="Abrir cofre">E</button>
+    <button type="button" data-move="up" aria-label="Arriba">▲</button>
+    <div><button type="button" data-move="left" aria-label="Izquierda">◀</button><button type="button" data-move="down" aria-label="Abajo">▼</button><button type="button" data-move="right" aria-label="Derecha">▶</button></div>
+  </div>
+
+  <!-- Barra de Navegación Superior -->
+  <nav class="navbar navbar-expand-lg border-bottom border-secondary-subtle py-3 mb-4">
+    <div class="container">
+      <div class="d-flex align-items-center gap-3">
+        <span class="badge text-bg-info fs-6 fw-bold px-3 py-2">DIXT</span>
+        <span class="text-secondary small d-none d-md-inline">Descubre · Imagina · eXplora · Transforma</span>
+      </div>
+      <button id="musicBtn" type="button" class="btn btn-sm btn-outline-info">🔇 Música</button>
+      <span id="cloudStatus" class="badge rounded-pill text-bg-dark border border-secondary px-3 py-2">
+        Arquitectura AWS: Listo (Local + DynamoDB Schema)
+      </span>
+    </div>
+  </nav>
+
+  <main class="container pb-5">
+
+    <!-- PANTALLA 1: PERSONAJE Y MODALIDAD -->
+    <section id="screen-setup" class="screen-section active">
+      <div class="card shadow-sm p-4 setup-card">
+        <h1 class="h3 fw-bold mb-1">Bienvenido a <span class="text-info">DIXT</span></h1>
+        <p class="text-secondary">Elige a tu compañero, respóndele una pregunta para conocerlo y dale un nombre.</p>
+        <div class="row g-3">
+          <div class="col-12">
+            <h2 class="h6 text-uppercase text-info fw-bold mb-2">1. Elige tu personaje</h2>
+            <div class="row g-2 mb-3" id="charList"></div>
+            <div id="charQuestion" class="small"></div>
+          </div>
+          <div class="col-12 d-flex flex-column justify-content-between">
+            <div>
+              <h2 class="h6 text-uppercase text-info fw-bold mb-2">2. Modalidad de Juego</h2>
+              <div class="row g-2 mb-3">
+                <div class="col-md-6">
+                  <label class="selectable-card selected p-3 h-100 d-block" id="cardModeGuided">
+                    <input class="form-check-input me-2" type="radio" name="gameMode" value="guided" checked />
+                    <span class="fw-bold">Modo Acompañado</span>
+                    <p class="small text-secondary mt-1 mb-0">El guía inteligente evalúa tu ritmo y te orienta en los temas lentos.</p>
+                  </label>
+                </div>
+                <div class="col-md-6">
+                  <label class="selectable-card p-3 h-100 d-block" id="cardModeAbyss">
+                    <input class="form-check-input me-2" type="radio" name="gameMode" value="abyss" />
+                    <span class="fw-bold">Modo Supervivencia</span>
+                    <p class="small text-secondary mt-1 mb-0">Inicias con 100% de integridad. Si llega a 0%, reinicias desde el nivel 1.</p>
+                  </label>
+                </div>
+              </div>
+              <p class="small text-secondary">Si fallas, el guía guardará la pregunta para que puedas reforzarla antes de avanzar.</p>
+            </div>
+            <div class="input-group">
+              <input type="text" id="playerNameInput" class="form-control" placeholder="Ponle nombre a tu personaje..." maxlength="24" />
+              <button id="startGameBtn" class="btn btn-info fw-bold px-4" type="button" disabled>Iniciar Partida</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PANTALLA 2: TABLERO DE JUEGO -->
+    <section id="screen-game" class="screen-section">
+      <div class="card p-3 mb-4">
+        <div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
+          <div>
+            <div class="fw-bold" id="hudName">Jugador</div>
+            <span class="badge text-bg-info" id="hudRoleBadge">Personaje</span>
+          </div>
+          <div class="d-flex gap-3 flex-wrap">
+            <div class="hud-metric"><span class="small text-secondary d-block">Nivel</span><strong id="hudLevel">1 / 4</strong></div>
+            <div class="hud-metric"><span class="small text-secondary d-block">Pregunta</span><strong id="hudQuestion">-</strong></div>
+            <div class="hud-metric" style="min-width: 130px;">
+              <div class="d-flex justify-content-between small text-secondary"><span>Integridad</span><strong id="hudEnergyText" class="text-light">100%</strong></div>
+              <div class="progress mt-1" style="height: 8px;"><div id="energyBarFill" class="progress-bar bg-success" role="progressbar" style="width: 100%;"></div></div>
+            </div>
+            <div class="hud-metric"><span class="small text-secondary d-block">Tiempo</span><strong id="hudTimer">0s</strong></div>
+            <div class="hud-metric"><span class="small text-secondary d-block">Puntaje</span><strong id="hudScore">0</strong></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="row g-4">
+        <div class="col-lg-8">
+          <div class="card p-4 h-100">
+            <div class="mb-2"><span id="levelDifficulty" class="badge text-bg-warning">Nivel 1</span></div>
+            <h2 id="levelTitle" class="h4 fw-bold">Título</h2>
+            <p id="levelConcept" class="text-secondary"></p>
+            <p id="levelQuestion" class="fs-5"></p>
+            <div id="optionsContainer" class="d-grid gap-2"></div>
+            <div id="feedbackBanner" class="alert mt-3 mb-0 d-none"></div>
+          </div>
+        </div>
+        <div class="col-lg-4">
+          <div class="card p-3">
+            <h2 class="h6 text-uppercase text-info fw-bold mb-2">Guía Inteligente</h2>
+            <p class="small mb-1">Ritmo: <strong id="avgSpeedText">-</strong></p>
+            <p class="small mb-2">Área a reforzar: <strong id="weakTopicText">-</strong></p>
+            <p id="guideMessage" class="small text-secondary mb-0">Responde con calma; analizo tu ritmo mientras juegas.</p>
+          </div>
+          <div class="card p-3 mt-3" id="outfitPanel">
+            <h2 class="h6 text-uppercase text-info fw-bold mb-2">Cofre del nivel</h2>
+            <div id="outfitChestIcon" class="chest-icon">▣</div>
+            <p id="outfitName" class="fw-bold mb-1">Cofre cerrado</p>
+            <p id="outfitDescription" class="small text-secondary mb-2">Llega a la piedra con la letra E para abrirlo.</p>
+            <button id="equipOutfitBtn" class="btn btn-sm btn-outline-info" type="button" disabled>Equipar traje</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PANTALLA 3: AGRADECIMIENTO -->
+    <section id="screen-victory" class="screen-section">
+      <div class="card p-4 text-center">
+        <h1 id="victoryHeading" class="h3 fw-bold text-info"></h1>
+        <p id="victoryMessage" class="fs-6"></p>
+        <div id="finalAnalytics" class="row g-2 justify-content-center mb-3"></div>
+        <button id="playAgainBtn" class="btn btn-outline-info mx-auto" type="button">Volver a empezar</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/outfits.js"></script>
+  <script src="js/world.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/music.js"></script>
+</body>
+</html>
